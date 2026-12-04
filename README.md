@@ -2,6 +2,14 @@
 
 Trang giới thiệu responsive về các điểm sạc dành cho xe điện VinFast. Dự án dùng HTML, CSS và JavaScript thuần, không cần cài đặt thư viện.
 
+## Tính năng
+
+- Tìm kiếm và lọc điểm sạc theo thành phố.
+- Lưu điểm yêu thích trên trình duyệt và lọc danh sách đã lưu.
+- Mở chỉ đường đến khu vực trên Google Maps.
+- Ước tính thời gian sạc theo dung lượng pin, mức pin và công suất trạm.
+- Giao diện thích ứng với màn hình điện thoại.
+
 ## Chạy thử
 
 Mở `index.html` trong trình duyệt.

@@ -79,6 +79,10 @@ h2 { margin-bottom: 0; font-size: 40px; line-height: 1.17; }
 .filter-button { min-height: 43px; padding: 0 14px; border: 0; border-radius: 4px; color: #567363; background: #eef4ed; font-size: 11px; font-weight: 700; cursor: pointer; }
 .filter-button:hover { background: #e4eee2; }
 .results-heading { display: flex; justify-content: space-between; align-items: center; margin: 26px 0 14px; }
+.quick-filters { display: flex; gap: 8px; margin-top: 15px; }
+.quick-filter { padding: 8px 12px; border: 1px solid #e1e8e1; border-radius: 999px; color: #78877d; background: transparent; font-size: 10px; font-weight: 600; cursor: pointer; transition: .2s ease; }
+.quick-filter:hover, .quick-filter.active { border-color: #d3e2d3; color: var(--green-dark); background: #eaf1e9; }
+.quick-filter span { margin-left: 3px; }
 .results-heading p { margin: 0; color: #829087; font-size: 11px; }
 .results-heading strong { color: var(--ink); font-size: 13px; }
 .demo-label { color: #87958d; font-size: 10px; }
@@ -89,7 +93,8 @@ h2 { margin-bottom: 0; font-size: 40px; line-height: 1.17; }
 .card-topline { display: flex; justify-content: space-between; align-items: center; }
 .station-type { display: flex; align-items: center; gap: 7px; color: #7d8c83; font-size: 8px; font-weight: 700; letter-spacing: 1px; }
 .station-type > span { width: 6px; height: 6px; border-radius: 50%; background: #73a27c; }
-.card-number { color: #c0c9c1; font: 700 11px "Manrope", sans-serif; }
+.favorite-button { width: 30px; height: 30px; display: grid; place-items: center; padding: 0; border: 1px solid #e7ece7; border-radius: 50%; color: #85938a; background: #fff; font-size: 16px; cursor: pointer; transition: .2s ease; }
+.favorite-button:hover, .favorite-button.is-favorite { border-color: #f0d7d2; color: #c36c5a; background: #fff6f3; }
 .station-card h3 { margin: 23px 0 7px; font: 700 18px "Manrope", sans-serif; letter-spacing: -.5px; }
 .station-address { display: flex; align-items: center; gap: 5px; margin-bottom: 23px; color: #849087; font-size: 11px; }
 .station-address span { color: var(--green); font-size: 15px; }
@@ -111,6 +116,24 @@ h2 { margin-bottom: 0; font-size: 40px; line-height: 1.17; }
 .bolt-icon { font-size: 24px; }
 .benefit-item h3 { margin-bottom: 7px; font: 700 12px "Manrope", sans-serif; }
 .benefit-item p { max-width: 180px; margin-bottom: 0; color: #7a887f; font-size: 10px; line-height: 1.7; }
+.charge-tool { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; margin: 72px 0 66px; padding: 46px; border: 1px solid var(--line); border-radius: 7px; background: #fff; }
+.charge-copy h2 { margin: 16px 0 12px; font-size: 38px; }
+.charge-copy h2 span { color: var(--green); }
+.charge-copy > p { max-width: 340px; margin-bottom: 19px; color: #78867e; font-size: 12px; line-height: 1.8; }
+.charge-footnote { max-width: 350px; padding-left: 11px; border-left: 2px solid #c9dbc9; color: #98a39b; font-size: 9px; line-height: 1.65; }
+.charge-calculator { display: grid; gap: 13px; padding: 21px; border: 1px solid #edf0ed; border-radius: 5px; background: #fbfcfb; }
+.calculator-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.calculator-field { display: grid; gap: 7px; color: #66766c; font-size: 10px; font-weight: 600; }
+.calculator-field span { display: flex; justify-content: space-between; }
+.calculator-field small { color: #9aa49c; font-size: 9px; font-weight: 400; }
+.calculator-field input, .calculator-field select { width: 100%; min-height: 39px; padding: 0 11px; border: 1px solid #e5eae5; border-radius: 3px; outline-color: #a4c8a7; color: #344a3c; background: #fff; font-size: 11px; }
+.calculate-button { display: flex; justify-content: space-between; align-items: center; min-height: 41px; padding: 0 14px; border: 0; border-radius: 3px; color: #fff; background: var(--green-dark); font-size: 11px; font-weight: 700; cursor: pointer; }
+.calculate-button:hover { background: #286547; }
+.calculate-button span { font-size: 16px; }
+.calculator-result { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid #e9eee9; color: #849087; font-size: 10px; }
+.calculator-result strong { color: var(--green-dark); font: 700 16px "Manrope", sans-serif; }
+.calculator-error { margin: -5px 0 0; color: #a54539; font-size: 10px; }
+.station-card[hidden] { display: none; }
 .site-footer { min-height: 105px; display: flex; justify-content: space-between; align-items: center; gap: 15px; }
 .footer-brand { font-size: 20px; }
 .footer-brand .brand-mark { width: 26px; }
@@ -135,6 +158,7 @@ h2 { margin-bottom: 0; font-size: 40px; line-height: 1.17; }
   .benefits { grid-template-columns: repeat(3, 1fr); gap: 24px 18px; }
   .benefit-intro { grid-column: 1 / -1; }
   .benefit-intro h2 br { display: none; }
+  .charge-tool { grid-template-columns: 1fr; gap: 25px; padding: 30px; }
 }
 
 @media (max-width: 600px) {
@@ -175,6 +199,7 @@ h2 { margin-bottom: 0; font-size: 40px; line-height: 1.17; }
   .select-field::after { right: 9px; }
   .filter-button { min-height: 39px; padding: 0 10px; font-size: 10px; }
   .results-heading { margin: 22px 0 12px; }
+  .quick-filter { padding: 7px 10px; font-size: 9px; }
   .results-heading p { font-size: 10px; }
   .demo-label { font-size: 9px; }
   .station-grid { grid-template-columns: 1fr; gap: 10px; }
@@ -189,6 +214,10 @@ h2 { margin-bottom: 0; font-size: 40px; line-height: 1.17; }
   .benefit-icon { grid-row: span 2; margin: 0; }
   .benefit-item h3 { margin: 0 0 4px; }
   .benefit-item p { max-width: none; }
+  .charge-tool { gap: 21px; margin: 48px 0; padding: 23px 18px; }
+  .charge-copy h2 { font-size: 33px; }
+  .charge-calculator { gap: 11px; padding: 14px; }
+  .calculator-row { gap: 8px; }
   .site-footer { min-height: 100px; flex-wrap: wrap; padding: 19px 0; }
   .site-footer p { order: 3; width: 100%; line-height: 1.6; }
   .site-footer p span { padding-left: 4px; }

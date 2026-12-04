@@ -129,13 +129,18 @@
           <button class="filter-button" id="reset-filters" type="button">Xóa bộ lọc</button>
         </div>
 
+        <div class="quick-filters" aria-label="Bộ lọc nhanh">
+          <button class="quick-filter active" type="button" data-filter="all">Tất cả điểm sạc</button>
+          <button class="quick-filter" type="button" data-filter="favorites">♥ Đã lưu <span id="favorite-count">0</span></button>
+        </div>
+
         <div class="results-heading">
           <p><strong id="result-count">3</strong> điểm sạc gợi ý</p>
           <span class="demo-label">Dữ liệu minh họa</span>
         </div>
         <div class="station-grid" id="station-grid" aria-live="polite">
           <article class="station-card" data-city="Hà Nội" data-search="hà nội tây hồ hồ tây">
-            <div class="card-topline"><span class="station-type"><span></span> ĐIỂM SẠC GỢI Ý</span><span class="card-number">01</span></div>
+            <div class="card-topline"><span class="station-type"><span></span> ĐIỂM SẠC GỢI Ý</span><button class="favorite-button" type="button" aria-label="Lưu Khu vực Hồ Tây" aria-pressed="false">♡</button></div>
             <h3>Khu vực Hồ Tây</h3>
             <p class="station-address"><span aria-hidden="true">⌖</span> Quận Tây Hồ, Hà Nội</p>
             <div class="station-meta">
@@ -145,7 +150,7 @@
             <a class="directions-link" href="https://www.google.com/maps/search/?api=1&query=Ho+Tay+Ha+Noi" target="_blank" rel="noopener noreferrer">Mở bản đồ <span aria-hidden="true">↗</span></a>
           </article>
           <article class="station-card featured-card" data-city="Đà Nẵng" data-search="đà nẵng hải châu trung tâm">
-            <div class="card-topline"><span class="station-type"><span></span> ĐIỂM SẠC GỢI Ý</span><span class="card-number">02</span></div>
+            <div class="card-topline"><span class="station-type"><span></span> ĐIỂM SẠC GỢI Ý</span><button class="favorite-button" type="button" aria-label="Lưu Khu vực trung tâm Đà Nẵng" aria-pressed="false">♡</button></div>
             <h3>Khu vực trung tâm</h3>
             <p class="station-address"><span aria-hidden="true">⌖</span> Quận Hải Châu, Đà Nẵng</p>
             <div class="station-meta">
@@ -155,7 +160,7 @@
             <a class="directions-link" href="https://www.google.com/maps/search/?api=1&query=Hai+Chau+Da+Nang" target="_blank" rel="noopener noreferrer">Mở bản đồ <span aria-hidden="true">↗</span></a>
           </article>
           <article class="station-card" data-city="TP. Hồ Chí Minh" data-search="tp hồ chí minh sài gòn quận 1">
-            <div class="card-topline"><span class="station-type"><span></span> ĐIỂM SẠC GỢI Ý</span><span class="card-number">03</span></div>
+            <div class="card-topline"><span class="station-type"><span></span> ĐIỂM SẠC GỢI Ý</span><button class="favorite-button" type="button" aria-label="Lưu Khu vực trung tâm TP. Hồ Chí Minh" aria-pressed="false">♡</button></div>
             <h3>Khu vực trung tâm</h3>
             <p class="station-address"><span aria-hidden="true">⌖</span> Quận 1, TP. Hồ Chí Minh</p>
             <div class="station-meta">
@@ -189,6 +194,46 @@
           <h3>Kết nối bản đồ</h3>
           <p>Mở chỉ đường nhanh trên Google Maps để tiếp tục hành trình.</p>
         </div>
+      </section>
+
+      <section class="charge-tool" aria-labelledby="charge-title">
+        <div class="charge-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> LÊN KẾ HOẠCH SẠC</div>
+          <h2 id="charge-title">Sạc bao lâu<br><span>là vừa đủ?</span></h2>
+          <p>Ước tính nhanh thời gian sạc dựa trên dung lượng pin, mức pin hiện tại và công suất trạm.</p>
+          <div class="charge-footnote">Kết quả chỉ mang tính tham khảo; thời gian thực tế thay đổi theo xe và điều kiện sạc.</div>
+        </div>
+        <form class="charge-calculator" id="charge-calculator">
+          <label class="calculator-field">
+            <span>Dung lượng pin <small>kWh</small></span>
+            <input id="battery-capacity" type="number" min="10" max="250" step="1" value="60" required>
+          </label>
+          <div class="calculator-row">
+            <label class="calculator-field">
+              <span>Pin hiện tại <small>%</small></span>
+              <input id="current-charge" type="number" min="0" max="99" step="1" value="20" required>
+            </label>
+            <label class="calculator-field">
+              <span>Sạc đến <small>%</small></span>
+              <input id="target-charge" type="number" min="1" max="100" step="1" value="80" required>
+            </label>
+          </div>
+          <label class="calculator-field">
+            <span>Công suất trạm <small>kW</small></span>
+            <select id="charger-power">
+              <option value="30">30 kW · Sạc nhanh</option>
+              <option value="60" selected>60 kW · Sạc nhanh</option>
+              <option value="120">120 kW · Sạc siêu nhanh</option>
+              <option value="180">180 kW · Sạc siêu nhanh</option>
+            </select>
+          </label>
+          <button class="calculate-button" type="submit">Ước tính thời gian <span aria-hidden="true">→</span></button>
+          <output class="calculator-result" id="calculator-result" aria-live="polite">
+            <span>Thời gian ước tính</span>
+            <strong id="estimate-value">~ 41 phút</strong>
+          </output>
+          <p class="calculator-error" id="calculator-error" role="alert" hidden>Mức pin mục tiêu cần cao hơn mức pin hiện tại.</p>
+        </form>
       </section>
     </main>
 

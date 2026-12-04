@@ -15,6 +15,12 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     >
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    >
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
@@ -122,8 +128,12 @@
             <select id="city-filter">
               <option value="all">Tất cả khu vực</option>
               <option value="Hà Nội">Hà Nội</option>
+              <option value="Hải Phòng">Hải Phòng</option>
+              <option value="Huế">Huế</option>
               <option value="Đà Nẵng">Đà Nẵng</option>
+              <option value="Nha Trang">Nha Trang</option>
               <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+              <option value="Cần Thơ">Cần Thơ</option>
             </select>
           </label>
           <button class="filter-button" id="reset-filters" type="button">Xóa bộ lọc</button>
@@ -131,47 +141,34 @@
 
         <div class="quick-filters" aria-label="Bộ lọc nhanh">
           <button class="quick-filter active" type="button" data-filter="all">Tất cả điểm sạc</button>
+          <button class="quick-filter" type="button" data-filter="vinfast">Trạm có nhãn VinFast</button>
           <button class="quick-filter" type="button" data-filter="favorites">♥ Đã lưu <span id="favorite-count">0</span></button>
         </div>
 
         <div class="results-heading">
-          <p><strong id="result-count">3</strong> điểm sạc gợi ý</p>
-          <span class="demo-label">Dữ liệu minh họa</span>
+          <p><strong id="result-count">0</strong> điểm sạc trong khu vực</p>
+          <span class="demo-label">Dữ liệu OpenStreetMap</span>
         </div>
-        <div class="station-grid" id="station-grid" aria-live="polite">
-          <article class="station-card" data-city="Hà Nội" data-search="hà nội tây hồ hồ tây">
-            <div class="card-topline"><span class="station-type"><span></span> ĐIỂM SẠC GỢI Ý</span><button class="favorite-button" type="button" aria-label="Lưu Khu vực Hồ Tây" aria-pressed="false">♡</button></div>
-            <h3>Khu vực Hồ Tây</h3>
-            <p class="station-address"><span aria-hidden="true">⌖</span> Quận Tây Hồ, Hà Nội</p>
-            <div class="station-meta">
-              <div><span class="meta-label">Công suất tham khảo</span><strong>DC · 60 kW</strong></div>
-              <span class="connector-pill">VinFast EV</span>
+        <div class="map-layout">
+          <div class="map-panel">
+          <div class="map-toolbar">
+            <span><span class="map-live-dot"></span> BẢN ĐỒ ĐIỂM SẠC</span>
+            <button id="locate-me" type="button">Vị trí của tôi <span aria-hidden="true">⌖</span></button>
+          </div>
+          <div id="charging-map" aria-label="Bản đồ tương tác điểm sạc tại Việt Nam"></div>
+          <div class="map-credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors</div>
+          </div>
+          <div class="station-list-panel">
+            <p class="station-status" id="station-status" role="status">Đang tải điểm sạc từ OpenStreetMap…</p>
+            <p class="location-status" id="location-status" role="status"></p>
+            <button class="retry-button" id="retry-stations" type="button" hidden>Tải lại dữ liệu</button>
+            <div class="station-grid" id="station-grid" data-loading="true" aria-live="polite">
             </div>
-            <a class="directions-link" href="https://www.google.com/maps/search/?api=1&query=Ho+Tay+Ha+Noi" target="_blank" rel="noopener noreferrer">Mở bản đồ <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="station-card featured-card" data-city="Đà Nẵng" data-search="đà nẵng hải châu trung tâm">
-            <div class="card-topline"><span class="station-type"><span></span> ĐIỂM SẠC GỢI Ý</span><button class="favorite-button" type="button" aria-label="Lưu Khu vực trung tâm Đà Nẵng" aria-pressed="false">♡</button></div>
-            <h3>Khu vực trung tâm</h3>
-            <p class="station-address"><span aria-hidden="true">⌖</span> Quận Hải Châu, Đà Nẵng</p>
-            <div class="station-meta">
-              <div><span class="meta-label">Công suất tham khảo</span><strong>DC · 60 kW</strong></div>
-              <span class="connector-pill">VinFast EV</span>
-            </div>
-            <a class="directions-link" href="https://www.google.com/maps/search/?api=1&query=Hai+Chau+Da+Nang" target="_blank" rel="noopener noreferrer">Mở bản đồ <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="station-card" data-city="TP. Hồ Chí Minh" data-search="tp hồ chí minh sài gòn quận 1">
-            <div class="card-topline"><span class="station-type"><span></span> ĐIỂM SẠC GỢI Ý</span><button class="favorite-button" type="button" aria-label="Lưu Khu vực trung tâm TP. Hồ Chí Minh" aria-pressed="false">♡</button></div>
-            <h3>Khu vực trung tâm</h3>
-            <p class="station-address"><span aria-hidden="true">⌖</span> Quận 1, TP. Hồ Chí Minh</p>
-            <div class="station-meta">
-              <div><span class="meta-label">Công suất tham khảo</span><strong>DC · 60 kW</strong></div>
-              <span class="connector-pill">VinFast EV</span>
-            </div>
-            <a class="directions-link" href="https://www.google.com/maps/search/?api=1&query=Quan+1+Ho+Chi+Minh+City" target="_blank" rel="noopener noreferrer">Mở bản đồ <span aria-hidden="true">↗</span></a>
-          </article>
+            <button class="load-more-button" id="load-more-stations" type="button" hidden>Xem thêm điểm sạc</button>
+            <p class="empty-state" id="empty-state" hidden>Không tìm thấy điểm sạc phù hợp trong khu vực này.</p>
+          </div>
         </div>
-        <p class="empty-state" id="empty-state" hidden>Chưa tìm thấy điểm sạc phù hợp. Hãy thử từ khóa hoặc khu vực khác nhé.</p>
-        <p class="data-disclaimer">Các địa điểm và thông số trên chỉ nhằm minh họa giao diện, không phải dữ liệu trạm sạc đã xác minh. Vui lòng kiểm tra ứng dụng VinFast trước khi khởi hành.</p>
+        <p class="data-disclaimer">Bản đồ và điểm sạc được cung cấp bởi cộng đồng OpenStreetMap, có thể chưa đầy đủ hoặc mới nhất. Không phải mọi điểm đều thuộc VinFast hoặc tương thích với mọi xe; hãy xác minh chuẩn sạc và tình trạng hoạt động trước khi đến.</p>
       </section>
 
       <section class="benefits" id="benefits">
@@ -192,7 +189,7 @@
         <div class="benefit-item">
           <span class="benefit-icon" aria-hidden="true">↗</span>
           <h3>Kết nối bản đồ</h3>
-          <p>Mở chỉ đường nhanh trên Google Maps để tiếp tục hành trình.</p>
+          <p>Xem vị trí và thông tin điểm sạc trực tiếp trên bản đồ tương tác.</p>
         </div>
       </section>
 
@@ -245,6 +242,11 @@
       <p>Đi xa hơn, xanh hơn. <span>© 2025 VoltGo · Trang giới thiệu độc lập.</span></p>
       <a href="#about">Lên đầu trang ↑</a>
     </footer>
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
     <script src="script.js"></script>
   </body>
 </html>
